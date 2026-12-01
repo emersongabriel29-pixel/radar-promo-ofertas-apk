@@ -30,7 +30,7 @@ restored = b''.join(parts)
 assert len(restored) == meta['final_bytes']
 assert hashlib.sha256(restored).hexdigest() == meta['final_sha256']
 output = root / meta['file_name']
-assert output.name == 'Radar_Promo_Ofertas_0.3.2_arm64_teste.apk'
+assert output.name == 'Radar_Promo_Ofertas_0.4.0_arm64_teste.apk'
 output.write_bytes(restored)
 (root / 'SHA256SUMS').write_text(meta['final_sha256'] + '  ' + output.name + '\n')
 print('Original signed APK restored and SHA-256 verified:', meta['final_sha256'])
