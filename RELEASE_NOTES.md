@@ -1,17 +1,11 @@
-APK de teste 0.4.0+6: integração seletiva do ZIP enviado pelo usuário ao Flutter existente do Radar Promo Brasil.
+# Radar Promo Ofertas 0.4.1+7 — design enviado
 
-Inclui identidade azul, atalhos expansíveis de busca, cards com ação de alerta/cópia de cupom, alertas locais por preço e loja, cupons pessoais persistentes e diretório informativo de marketplaces. Categorias reais preservadas; nenhum recurso de popularidade ou integração ativa foi simulado. React/Firebase do portal recebido não substitui o backend/Supabase do aplicativo.
+Corrige a divergência visual do APK0.4.0: composição do material enviado no Flutter existente, com marca, fontes Manrope/Plus Jakarta Sans/DM Mono, busca e lojas, cards com cupom tracejado, detalhes, perfil e temas. Preços do feed em centavos convertidos uma única vez para reais; links/SubIDs preservados.
 
-Fonte: repositório radar-promo-brasil, branch fix/android-consolidation-20261126, PR #221. Este repositório é somente a distribuição do pacote.
+Código: [repositório original](https://github.com/emersongabriel29-pixel/radar-promo-brasil/tree/d4fb9576356d8eff85a4306f71d37fc1c7b54d2f/mobile/radar_promo_ofertas), PR #221. Validação:113 testes Flutter,266 Node,3 navegador; analyze/Gradle/build e npm audit aprovados. [Build](https://github.com/emersongabriel29-pixel/radar-promo-brasil/actions/runs/46855539523).
 
-Versão para ARM64, Android 7/API24 ou superior (target36), compilação debug de teste, assinada com o certificado original preservado. Não é release de produção nem homologação das 25 auditorias. A versão/code e assinatura serão verificadas no APK publicado; SHA256SUMS contém o checksum do arquivo.
+**APK debug de teste**, ARM64, Android7/API24 ou superior, target36. Não é release definitivo ou aprovação integral das25auditorias. Sem validação de instalação, atualização, TalkBack ou desempenho em aparelho. Alertas são locais; autenticação externa e limitações do backend permanecem. O feed real respondeu200 com zero ofertas elegíveis nesta verificação; não há ofertas fictícias no app.
 
-Instale como atualização sobre a versão com a mesma assinatura. Evite desinstalar para preservar dados locais. Instalação/atualização em aparelho, TalkBack e desempenho real não foram homologados nesta tarefa.
+Pacote `br.com.radarpromo.radar_promo_ofertas`, versionName0.4.1, versionCode7. Assinado com a identidade original, certificado SHA256 `c5f6176299c7cf0775050e36c84c1ac54e605a22b3d1c687f1ef541729fcd5a4`. Tamanho:83.498.280bytes. SHA256 APK: `c9c97e3f0863c9f9c0a604adb4007b5b6c50045d7fcbf58dfbc90894dabc6e78`.
 
-Alertas são locais, verificados ao abrir/atualizar o aplicativo; não há promessa de push com o app encerrado. O diretório de marketplaces não comprova conexão das contas. Backend existente e links de afiliados/SubIDs foram mantidos. O Hatchable ainda retorna 429 por quota e o feed pode não ter ofertas elegíveis; essa limitação externa não foi mascarada.
-
-Nenhuma migração, alteração de credencial, troca de banco, exclusão de recurso ou envio real de oferta/mensagem foi feito.
-
-Verificado no binário: versão0.4.0/code6; pacotebr.com.radarpromo.radar_promo_ofertas;83.037.002bytes; SHA256d495985881b152641a183025084ad1289523b37ffb7eede59a4a8f1c67dd2fdb. CertificadoSHA256c5f6176299c7cf0775050e36c84c1ac54e605a22b3d1c687f1ef541729fcd5a4. ZIP íntegro, somenteARM64 e bibliotecas nativas alinhadas em16KB.
-
-Fonte bd9421b8b32697cd6d1aa0ef4ad156f6e9558078. Build e107testes Flutter aprovados: https://github.com/emersongabriel29-pixel/radar-promo-brasil/actions/runs/46655709975 . Backend259testes/3e2e e audit0vulnerabilidades aprovados.
+Baixe o APK e instale como atualização. Evite desinstalar para preservar os dados locais. Releases anteriores mantidas; nenhum banco, conta, credencial ou integração substituído. A chave privada não foi enviada ao GitHub.
