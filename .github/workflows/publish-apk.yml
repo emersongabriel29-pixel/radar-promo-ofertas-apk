@@ -1,43 +1,30 @@
-name: Publish requested faithful Radar Promo Ofertas APK
+name: Verify published Radar Promo Ofertas APK
 on:
-  push:
-    branches: [main]
-    paths: ['.transfer/**', '.github/workflows/publish-apk.yml']
+  workflow_dispatch:
 permissions:
-  contents: write
-  actions: read
+  contents: read
 jobs:
-  publish:
-    if: >-
-      ${{ github.event.head_commit.message == 'release: publish faithful design APK 0.4.1+7 [20261202]' }}
+  verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    env:
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Restore the verified signed APK from its public source artifact
+      - name: Download published test APK without authentication
+        run: curl --fail --location --retry 3 --retry-all-errors --max-time 180 --output "$RUNNER_TEMP/published.apk" 'https://github.com/emersongabriel29-pixel/radar-promo-ofertas-apk/releases/download/v0.4.1-teste/Radar_Promo_Ofertas_0.4.1_arm64_teste.apk'
+      - name: Verify published size and SHA-256
         run: |
-          gh api repos/emersongabriel29-pixel/radar-promo-brasil/actions/artifacts/15590762603/zip > .transfer/source.zip
-          python3 .transfer/restore.py
-          java -jar .transfer/apksigner.jar verify --verbose --print-certs .transfer/Radar_Promo_Ofertas_0.4.1_arm64_teste.apk > "$RUNNER_TEMP/verification.txt"
-          grep -q 'certificate SHA-256 digest: c5f6176299c7cf0775050e36c84c1ac54e605a22b3d1c687f1ef541729fcd5a4' "$RUNNER_TEMP/verification.txt"
-      - name: Publish requested prerelease without replacing existing versions
-        run: |
-          if gh release view v0.4.1-teste --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo 'Release already exists; refusing overwrite.'
-            exit 1
-          fi
-          gh release create v0.4.1-teste .transfer/Radar_Promo_Ofertas_0.4.1_arm64_teste.apk .transfer/SHA256SUMS --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'Radar Promo Ofertas 0.4.1+7 — design enviado' --notes-file RELEASE_NOTES.md
-      - name: Verify public download without authentication
-        run: |
-          curl --fail --location --retry 3 --retry-all-errors --max-time 180 --output "$RUNNER_TEMP/published.apk" 'https://github.com/emersongabriel29-pixel/radar-promo-ofertas-apk/releases/download/v0.4.1-teste/Radar_Promo_Ofertas_0.4.1_arm64_teste.apk'
           python3 - <<'PYVERIFY'
-          import hashlib,json,os
+          import hashlib, json, os
           from pathlib import Path
-          expected=json.loads(Path('.transfer/transfer.json').read_text())
-          apk=Path(os.environ['RUNNER_TEMP'])/'published.apk'
-          assert apk.stat().st_size==expected['final_bytes']
-          assert hashlib.sha256(apk.read_bytes()).hexdigest()==expected['final_sha256']
-          print('Unauthenticated public download: exact size and SHA-256 verified.')
+          expected = json.loads(Path('.transfer/transfer.json').read_text())
+          apk = Path(os.environ['RUNNER_TEMP']) / 'published.apk'
+          assert apk.stat().st_size == expected['final_bytes']
+          assert hashlib.sha256(apk.read_bytes()).hexdigest() == expected['final_sha256']
+          print('Published APK matches preserved signed file.')
           PYVERIFY
+      - name: Verify signing identity
+        run: |
+          signer_jar=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner.jar | sort -V | tail -1)
+          test -n "$signer_jar"
+          java -jar "$signer_jar" verify --verbose --print-certs "$RUNNER_TEMP/published.apk" > "$RUNNER_TEMP/verification.txt"
+          grep -q 'certificate SHA-256 digest: c5f6176299c7cf0775050e36c84c1ac54e605a22b3d1c687f1ef541729fcd5a4' "$RUNNER_TEMP/verification.txt"
